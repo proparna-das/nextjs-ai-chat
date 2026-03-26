@@ -3,6 +3,7 @@ import { Message } from "./types";
 import { Bot, User, Loader2, ChevronDown, ChevronUp } from "lucide-react";
 import ThinkingAnimation from "./ThinkingAnimation";
 import TypewriterMessage from "./TypewriterMessage";
+import MarkdownMessage from "./MarkdownMessage";
 import { useState } from "react";
 
 interface ChatMessagesProps {
@@ -14,13 +15,14 @@ interface ChatMessagesProps {
 }
 
 // Extracted internal component for individual messages to handle local state
-function MessageItem({ msg, isLast }: { msg: Message; isLast: boolean }) {
+function MessageItem({ msg, isLast: _isLast }: { msg: Message; isLast: boolean }) {
   const [showThinking, setShowThinking] = useState(false);
 
   const isAssistant = msg.role === "assistant";
   const hasThinking = Boolean(msg.thinking && msg.thinking.length > 0);
   const isCurrentlyThinking = isAssistant && hasThinking && !msg.content;
-  const isInitialThinkingPlaceholder = isAssistant && msg.content === "Thinking...";
+  const isInitialThinkingPlaceholder =
+    isAssistant && msg.content === "Thinking...";
 
   return (
     <div
@@ -42,7 +44,7 @@ function MessageItem({ msg, isLast }: { msg: Message; isLast: boolean }) {
       <div
         className={`px-5 py-3.5 max-w-[85%] text-[15px] leading-relaxed whitespace-pre-wrap ${
           msg.role === "user"
-            ? "bg-black text-white rounded-[1.3rem] rounded-br-[0.3rem]"
+            ? "bg-[#f4f4f5] text-black rounded-[1.3rem] rounded-br-[0.3rem]"
             : "bg-[#f4f4f5] text-black rounded-[1.3rem] rounded-bl-[0.3rem]"
         }`}
       >
@@ -85,11 +87,11 @@ function MessageItem({ msg, isLast }: { msg: Message; isLast: boolean }) {
               </div>
             )}
             {msg.content && (
-              <div className={msg.role === "assistant" ? "text-black" : ""}>
+              <div>
                 {msg.isNew && isAssistant ? (
                   <TypewriterMessage content={msg.content} />
                 ) : (
-                  msg.content
+                  <MarkdownMessage content={msg.content} />
                 )}
               </div>
             )}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import MarkdownMessage from "./MarkdownMessage";
 
 export default function TypewriterMessage({ content }: { content: string }) {
   const [displayedContent, setDisplayedContent] = useState("");
@@ -23,11 +24,8 @@ export default function TypewriterMessage({ content }: { content: string }) {
   }, [content]);
 
   return (
-    <span className="relative">
-      {displayedContent}
-      {isTyping && (
-        <span className="inline-block w-1.5 h-[16px] ml-0.5 bg-neutral-400 animate-pulse align-middle rounded-sm" />
-      )}
-    </span>
+    <div className="relative">
+      <MarkdownMessage content={displayedContent + (isTyping ? " ▍" : "")} />
+    </div>
   );
 }

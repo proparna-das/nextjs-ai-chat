@@ -22,6 +22,8 @@ export default function Home() {
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [selectedModel, setSelectedModel] = useState("ollama/qwen2.5:7b-instruct-q4_K_M");
+  const [webSearch, setWebSearch] = useState(false);
+  const isCloudModel = selectedModel.endsWith("-cloud");
   const [isMounted, setIsMounted] = useState(false);
   const [isChatLoading, setIsChatLoading] = useState(false);
   const [isOllamaUp, setIsOllamaUp] = useState(false);
@@ -159,11 +161,34 @@ export default function Home() {
       { role: "user" as const, content: userContent },
     ];
 
+    const isFirstUserMessage =
+      (currentChat?.messages || []).filter((m) => m.role === "user").length === 0;
+
+    if (isFirstUserMessage) {
+      fetch("/api/chat/title", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: selectedModel,
+          message: userContent,
+        }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.title && activeChatId) {
+            setConversations((prev) =>
+              prev.map((c) =>
+                c.id === activeChatId ? { ...c, title: data.title } : c
+              )
+            );
+          }
+        })
+        .catch((err) => console.error("Failed to generate title:", err));
+    }
+
     setConversations((prev) =>
       prev.map((chat) => {
         if (chat.id === activeChatId) {
-          const isFirstUserMessage =
-            chat.messages.filter((m) => m.role === "user").length === 0;
           const newTitle = isFirstUserMessage
             ? userContent.substring(0, 30) +
               (userContent.length > 30 ? "..." : "")
@@ -187,6 +212,7 @@ export default function Home() {
         body: JSON.stringify({
           model: selectedModel,
           messages: apiMessages,
+          webSearch: isCloudModel ? webSearch : false,
         }),
       });
 
@@ -349,6 +375,9 @@ export default function Home() {
             setInput={setInput}
             onSubmit={onSubmit}
             onKeyDown={handleKeyDown}
+            webSearch={webSearch}
+            setWebSearch={setWebSearch}
+            showWebSearch={isCloudModel}
           />
         )}
       </div>

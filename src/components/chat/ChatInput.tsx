@@ -1,12 +1,15 @@
 import { Textarea } from "@/components/ui/textarea";
 import { KeyboardEvent, useState } from "react";
-import { Mic, Plus, ArrowUp } from "lucide-react";
+import { Mic, Plus, ArrowUp, Globe } from "lucide-react";
 
 interface ChatInputProps {
   input: string;
   setInput: (value: string) => void;
   onSubmit: (e: React.FormEvent) => void;
   onKeyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
+  webSearch?: boolean;
+  setWebSearch?: (value: boolean) => void;
+  showWebSearch?: boolean;
 }
 
 export default function ChatInput({
@@ -14,6 +17,9 @@ export default function ChatInput({
   setInput,
   onSubmit,
   onKeyDown,
+  webSearch = false,
+  setWebSearch,
+  showWebSearch = false,
 }: ChatInputProps) {
   const [isRecording, setIsRecording] = useState(false);
 
@@ -44,6 +50,19 @@ export default function ChatInput({
           >
             <Plus strokeWidth={2.5} size={20} />
           </div>
+          {showWebSearch && setWebSearch && (
+            <div
+              onClick={() => setWebSearch(!webSearch)}
+              title="Web Search"
+              className={`p-2 cursor-pointer flex justify-center items-center rounded-full transition-colors ${
+                webSearch
+                  ? "text-blue-500 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400"
+                  : "text-neutral-400 hover:text-neutral-900 bg-white/50 dark:hover:text-white dark:bg-zinc-800"
+              }`}
+            >
+              <Globe strokeWidth={2.5} size={20} />
+            </div>
+          )}
         </div>
 
         <Textarea

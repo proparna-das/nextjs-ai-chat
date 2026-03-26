@@ -33,7 +33,9 @@ export default function ChatHeader({
         </span>
         <div className="flex items-center gap-4">
           <a
-            href="#"
+            href="https://proparna-das.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors"
           >
             <Globe size={12} /> Portfolio
@@ -102,7 +104,6 @@ export default function ChatHeader({
             )}
           </div>
 
-          {/* Reasoning Mode Badge */}
           {(selectedModel === "ollama/qwen3.5:397b-cloud" ||
             selectedModel === "ollama/qwen3-vl:235b-cloud") && (
             <div className="flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-700 shadow-sm ml-2">
